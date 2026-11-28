@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Make sure every Edit Mode typography preset in .halley.json is generated. */
+@source "../../.halley.json";
 
 @theme {
   --font-serif: "Instrument Serif", Georgia, serif;
