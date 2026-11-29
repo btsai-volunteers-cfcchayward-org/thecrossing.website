@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import { url } from '../../lib/url';
 ---
 
 <BaseLayout title="Poetry" description="Poetry from members of The Crossing, shared as a resource for reflection, prayer, and encouragement.">
@@ -9,7 +8,7 @@ import { url } from '../../lib/url';
     title="Poetry"
     eyebrow="Reflection & Encouragement"
     subtitle="Words written by members of The Crossing family, offered to help you pause, pray, and reflect."
-    breadcrumbs={[{ label: 'Resources', href: url('/resources') }, { label: 'Poetry' }]}
+    breadcrumbs={[{ label: 'Resources', href: '/resources' }, { label: 'Poetry' }]}
   />
 
   <section class="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
