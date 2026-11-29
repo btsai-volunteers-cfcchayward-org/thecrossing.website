@@ -97,7 +97,14 @@ const isActive = (href: string) => {
         Give
       </a>
 
-      {!isHomePage && (
+      {isHomePage ? (
+        <a
+          href={url('/events')}
+          class="hidden sm:inline-flex items-center whitespace-nowrap rounded-lg border border-white/25 px-4 py-2 text-sm font-bold text-white hover:bg-white/10 transition-colors"
+        >
+          Events
+        </a>
+      ) : (
         <a
           href={url('/im-new')}
           class="hidden sm:inline-flex items-center whitespace-nowrap rounded-lg bg-accent px-4 py-2 text-sm font-bold text-obsidian hover:bg-accent-hover transition-colors"
