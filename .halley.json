@@ -31,7 +31,8 @@
       { "id": "heading", "label": "Large Heading", "className": "text-3xl sm:text-4xl" },
       { "id": "page-title", "label": "Page Title", "className": "text-3xl sm:text-5xl" },
       { "id": "hero", "label": "Hero Headline", "className": "text-4xl sm:text-6xl" },
-      { "id": "display", "label": "Display (Giant Headline)", "className": "text-[5rem] leading-[0.9] sm:text-[7rem]" }
+      { "id": "display", "label": "Display (Giant Headline)", "className": "text-[5rem] leading-[0.9] sm:text-[7rem]" },
+      { "id": "full-width", "label": "Full Width Headline (fits phone)", "className": "text-[20vw] leading-[0.9] sm:text-[7rem]" }
     ],
     "textColors": [
       { "id": "ink", "label": "Ink (Default Text)", "className": "text-stone-900", "swatch": "#1C1917" },
