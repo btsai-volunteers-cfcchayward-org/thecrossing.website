@@ -86,7 +86,6 @@ export const NAV_ITEMS: NavItem[] = [
       { label: 'Groceries & Care', href: '/resources/groceries', description: 'Bridging Grace & Food Bank' },
       { label: 'RightNow Media', href: '/resources/rightnow-media', description: 'Free video Bible study library' },
       { label: 'Audiobooks on Hoopla', href: '/resources/audiobooks-on-hoopla', description: 'Free Christian audiobooks' },
-      { label: 'How to Practice Lent', href: '/resources/how-to-practice-lent', description: 'Seasonal devotional guide' },
     ],
   },
   {
