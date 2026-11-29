@@ -3,6 +3,7 @@ import { NAV_ITEMS, SITE } from '../data/site';
 import { url } from '../lib/url';
 
 const currentPath = Astro.url.pathname;
+const isHomePage = (currentPath.endsWith('/') ? currentPath : `${currentPath}/`) === url('/');
 const isActive = (href: string) => {
   const target = url(href);
   return currentPath === target || (href !== '/' && currentPath.startsWith(target + '/'));
@@ -96,12 +97,14 @@ const isActive = (href: string) => {
         Give
       </a>
 
-      <a
-        href={url('/im-new')}
-        class="hidden sm:inline-flex items-center rounded-lg bg-accent px-4 py-2 text-sm font-bold text-obsidian hover:bg-accent-hover transition-colors"
-      >
-        Plan Your Visit
-      </a>
+      {!isHomePage && (
+        <a
+          href={url('/im-new')}
+          class="hidden sm:inline-flex items-center rounded-lg bg-accent px-4 py-2 text-sm font-bold text-obsidian hover:bg-accent-hover transition-colors"
+        >
+          Plan Your Visit
+        </a>
+      )}
 
       <!-- Mobile Menu Toggle -->
       <button
