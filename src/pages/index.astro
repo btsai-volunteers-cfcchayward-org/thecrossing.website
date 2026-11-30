@@ -8,29 +8,10 @@ import HomeVision from '../components/home/HomeVision.astro';
 import HomeGetConnected from '../components/home/HomeGetConnected.astro';
 import HomeVisit from '../components/home/HomeVisit.astro';
 import { SITE } from '../data/site';
-import { url } from '../lib/url';
 ---
 
 <BaseLayout title={SITE.name}>
   <!-- Editorial Asymmetric Dark Hero -->
-  <!-- Christmas season feature: Dennis Lee Ministries giving -->
-  <section class="border-b border-stone-300 bg-stone-50">
-    <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-      <div>
-        <p class="font-mono text-xs font-medium uppercase tracking-[0.2em] text-accent-hover">This Christmas Season</p>
-        <p class="mt-2 font-display text-xl font-extrabold text-stone-900 sm:text-2xl">
-          Dennis Lee Ministries <span class="font-serif italic font-normal">is now open for giving</span>
-        </p>
-      </div>
-      <a
-        href={url('/dennis-lee-ministries')}
-        class="inline-flex shrink-0 items-center justify-center rounded-lg bg-obsidian px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-stone-800"
-      >
-        Learn How to Give &rarr;
-      </a>
-    </div>
-  </section>
-
   <HomeHero />
 
   <!-- Hairline-Ruled First-Time Visitor Index (Anti-Template) -->
