@@ -8,21 +8,18 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Advent & Christmas palette: deep evergreen, candle gold, holly red, ivory */
-  --color-obsidian: #0E2419;
-  --color-charcoal: #163324;
-  --color-slate-dark: #1F4530;
-  --color-stone-50: #FBF6E9;
-  --color-stone-100: #F5EDD8;
-  --color-stone-200: #E8DCC0;
-  --color-stone-700: #3E4B40;
-  --color-stone-900: #17261C;
+  --color-obsidian: #0B0D10;
+  --color-charcoal: #14171D;
+  --color-slate-dark: #1E222B;
+  --color-stone-50: #F8F7F4;
+  --color-stone-100: #F0EEE9;
+  --color-stone-200: #E2DFD7;
+  --color-stone-700: #44403C;
+  --color-stone-900: #1C1917;
 
-  --color-accent: #F2B53D;
-  --color-accent-hover: #9A5A08;
-  --color-accent-glow: #FDD97A;
-  --color-brand-cross: #B3202E;
-  --color-advent-violet: #4A2A63;
+  --color-accent: #F59E0B;
+  --color-accent-hover: #D97706;
+  --color-brand-cross: #C94A29;
 }
 
 @layer base {
