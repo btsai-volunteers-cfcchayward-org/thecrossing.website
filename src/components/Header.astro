@@ -10,7 +10,7 @@ const isActive = (href: string) => {
 };
 ---
 
-<header class="sticky top-0 z-40 border-b border-white/10 bg-obsidian/95 text-white backdrop-blur-md">
+<header class="sticky top-0 z-40 border-b border-white/10 bg-obsidian/95 text-white backdrop-blur-md after:absolute after:inset-x-0 after:-bottom-px after:h-[3px] after:bg-gradient-to-r after:from-brand-cross after:via-accent after:to-brand-cross">
   <div class="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
     <a href={url('/')} class="flex items-center gap-3 shrink-0" aria-label={SITE.name}>
       <img
@@ -107,7 +107,7 @@ const isActive = (href: string) => {
       ) : (
         <a
           href={url('/im-new')}
-          class="hidden sm:inline-flex items-center whitespace-nowrap rounded-lg bg-accent px-4 py-2 text-sm font-bold text-obsidian hover:bg-accent-hover transition-colors"
+          class="hidden sm:inline-flex items-center whitespace-nowrap rounded-lg bg-accent px-4 py-2 text-sm font-bold text-obsidian hover:bg-accent-glow transition-colors"
         >
           Plan Your Visit
         </a>
@@ -186,7 +186,7 @@ const isActive = (href: string) => {
     <div class="mt-6 border-t border-white/10 pt-6 space-y-3">
       <a
         href={url('/im-new')}
-        class="block w-full rounded-lg bg-accent px-4 py-3 text-center text-sm font-bold text-obsidian hover:bg-accent-hover"
+        class="block w-full rounded-lg bg-accent px-4 py-3 text-center text-sm font-bold text-obsidian hover:bg-accent-glow"
       >
         Plan Your Visit
       </a>

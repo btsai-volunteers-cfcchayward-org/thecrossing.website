@@ -50,7 +50,7 @@ const recentSeries = allSeries.filter((s) => s.id !== currentSeries?.id).slice(0
         <div class="mt-6 flex flex-wrap gap-3">
           <a
             href={url(`/sermons/${currentSeries.id}`)}
-            class="inline-flex items-center rounded-lg bg-accent px-5 py-2.5 text-sm font-bold text-obsidian hover:bg-accent-hover transition-colors"
+            class="inline-flex items-center rounded-lg bg-accent px-5 py-2.5 text-sm font-bold text-obsidian hover:bg-accent-glow transition-colors"
           >
             Watch Series ({currentSeries.data.episodes.length} messages)
           </a>
