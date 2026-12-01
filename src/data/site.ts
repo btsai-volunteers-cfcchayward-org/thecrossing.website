@@ -56,10 +56,6 @@ export const NAV_ITEMS: NavItem[] = [
     href: '/sermons',
   },
   {
-    label: "Pastor's Corner",
-    href: '/pastors-corner',
-  },
-  {
     label: 'Events',
     href: '/events',
     children: [
@@ -90,6 +86,7 @@ export const NAV_ITEMS: NavItem[] = [
       { label: 'Groceries & Care', href: '/resources/groceries', description: 'Bridging Grace & Food Bank' },
       { label: 'RightNow Media', href: '/resources/rightnow-media', description: 'Free video Bible study library' },
       { label: 'Audiobooks on Hoopla', href: '/resources/audiobooks-on-hoopla', description: 'Free Christian audiobooks' },
+      { label: "Pastor's Corner", href: '/pastors-corner', description: 'Reflections from Pastor Josh Lee' },
     ],
   },
   {
