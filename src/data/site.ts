@@ -56,6 +56,10 @@ export const NAV_ITEMS: NavItem[] = [
     href: '/sermons',
   },
   {
+    label: "Pastor's Corner",
+    href: '/pastors-corner',
+  },
+  {
     label: 'Events',
     href: '/events',
     children: [
