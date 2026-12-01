@@ -1,15 +1,117 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
+import EmbedFrame from '../components/EmbedFrame.astro';
+import { SITE } from '../data/site';
+import { url } from '../lib/url';
+
+const playlistId = '105oCMAQqcvqz5TLaKU69A';
+const playlistOpenUrl = `https://open.spotify.com/playlist/${playlistId}`;
+const playlistEmbedUrl = `https://open.spotify.com/embed/playlist/${playlistId}?utm_source=generator&theme=0`;
+
+const songs = [
+  'Angels We Have Heard On High',
+  'King of Kings',
+  'O Come All Ye Faithful',
+  'Gratitude',
+  'Firm Foundation',
+  'Build My Life',
+];
+
+const team = [
+  { role: 'Worship Lead', name: 'Mindy Leung' },
+  { role: 'Team', name: 'Josh Wang, Kevin Wang, Catherine Wang' },
+  { role: 'Sound', name: 'Elijah' },
+];
 ---
 
-<BaseLayout title="Sunday Worship" description="Weekly worship song set for this coming Sunday (Dec 6, 2026): Spotify playlist embed, song list, worship team, and Psalm 103:1-4 reflection.">
-  <PageHeader title="Sunday Worship" />
-  <section data-halley-placeholder="true" data-halley-route="/sunday-worship" class="mx-auto max-w-3xl px-6 py-20 text-center">
-    <div class="rounded-2xl border border-dashed border-amber-400/80 bg-amber-50/70 px-8 py-12 text-stone-800">
-      <p class="text-xs font-semibold uppercase tracking-widest text-amber-800">Unfinished Page</p>
-      <h2 class="mt-2 text-2xl font-bold text-stone-900">Sunday Worship</h2>
-      <p class="mt-3 text-sm text-stone-600" data-halley-placeholder-status="true">Halley is writing this page…</p>
+<BaseLayout
+  title="Sunday Worship"
+  description="This Sunday's worship song set at The Crossing (Dec 6, 2026), with a Spotify playlist, the songs we sing, and a reflection on Psalm 103."
+>
+  <PageHeader
+    backgroundImage="/images/site/worship-stage.webp"
+    breadcrumbs={[{ label: 'Sunday Worship' }]}
+  >
+    Sunday Worship
+    <Fragment slot="eyebrow">Sunday, Dec 6 &bull; 9:30 AM</Fragment>
+    <Fragment slot="subtitle">The songs we're singing together this Sunday at The Crossing, with a playlist you can take home.</Fragment>
+  </PageHeader>
+
+  <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 space-y-16">
+    <!-- Playlist + Song Set -->
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-6">
+        <EmbedFrame
+          src={playlistEmbedUrl}
+          title="This Sunday's Playlist on Spotify"
+          heightClass="h-[380px]"
+          openLabel="Open on Spotify"
+          openHref={playlistOpenUrl}
+        />
+        <p class="mt-4 text-sm leading-relaxed text-stone-600">
+          Listen ahead of time, or play it again during the week. Press play above or
+          <a href={playlistOpenUrl} target="_blank" rel="noopener noreferrer" class="font-semibold text-accent-hover hover:underline">open the playlist on Spotify</a>.
+        </p>
+      </div>
+
+      <div class="lg:col-span-6">
+        <p class="font-mono text-xs font-medium uppercase tracking-[0.2em] text-accent-hover">01 / Song Set</p>
+        <h2 class="mt-1 font-display text-2xl font-extrabold text-stone-900 sm:text-3xl">The Songs We Sing</h2>
+        <ol class="mt-6 divide-y divide-stone-300 border-y border-stone-300">
+          {songs.map((song, idx) => (
+            <li class="flex items-baseline gap-5 py-4">
+              <span class="w-8 shrink-0 font-mono text-xs font-medium tracking-wider text-accent-hover">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <span class="font-display text-lg font-bold text-stone-900">{song}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+
+    <!-- Psalm Reflection -->
+    <figure class="rounded-xl bg-obsidian px-8 py-12 text-white sm:px-14 sm:py-16">
+      <p class="font-mono text-xs font-medium uppercase tracking-[0.2em] text-accent">02 / Before We Sing</p>
+      <blockquote class="mt-6 max-w-3xl font-serif text-2xl italic leading-snug text-white sm:text-4xl">
+        <p>
+          Praise the LORD, my soul; all my inmost being, praise His holy name. Praise the LORD, my soul, and forget not all His benefits &mdash; who forgives all your sins and heals all your diseases, who redeems your life from the pit and crowns you with love and compassion.
+        </p>
+      </blockquote>
+      <figcaption class="mt-8 font-mono text-xs font-medium uppercase tracking-wider text-stone-300">Psalm 103:1&ndash;4</figcaption>
+    </figure>
+
+    <!-- Worship Team -->
+    <div class="grid gap-10 md:grid-cols-2 md:gap-14">
+      <div>
+        <p class="font-mono text-xs font-medium uppercase tracking-[0.2em] text-accent-hover">03 / Worship Team</p>
+        <h2 class="mt-1 font-display text-2xl font-extrabold text-stone-900 sm:text-3xl">Leading Us This Sunday</h2>
+        <p class="mt-4 text-sm leading-relaxed text-stone-600">
+          Please pray for our worship team as they serve the church family this week. Thank you for singing with us.
+        </p>
+      </div>
+      <dl class="divide-y divide-stone-300 border-y border-stone-300">
+        {team.map((member) => (
+          <div class="grid gap-1 py-4 sm:grid-cols-12 sm:gap-6">
+            <dt class="font-mono text-xs font-medium uppercase tracking-wider text-accent-hover sm:col-span-5">{member.role}</dt>
+            <dd class="font-display text-base font-bold text-stone-900 sm:col-span-7">{member.name}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <!-- Join Us -->
+    <div class="border-l-2 border-accent pl-6 space-y-3">
+      <p class="font-mono text-xs font-medium uppercase tracking-[0.2em] text-accent-hover">Come Worship With Us</p>
+      <p class="text-sm leading-relaxed text-stone-600">
+        Join us Sundays at 9:30 AM at 157 Smalley Ave, Hayward. New to The Crossing? Plan your visit first, or see what's coming up around the church.
+      </p>
+      <div class="flex flex-wrap gap-6 pt-1 font-mono text-xs font-medium uppercase tracking-wider">
+        <a href={url('/im-new')} class="text-stone-900 hover:text-accent-hover no-underline">Plan Your Visit &rarr;</a>
+        <a href={url('/events')} class="text-stone-900 hover:text-accent-hover no-underline">Upcoming Events &rarr;</a>
+        <a href={SITE.social.youtubeStreams} target="_blank" rel="noopener noreferrer" class="text-stone-900 hover:text-accent-hover no-underline">Watch Live on YouTube &rarr;</a>
+      </div>
     </div>
   </section>
 </BaseLayout>
