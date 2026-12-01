@@ -86,6 +86,7 @@ export const NAV_ITEMS: NavItem[] = [
       { label: 'Groceries & Care', href: '/resources/groceries', description: 'Bridging Grace & Food Bank' },
       { label: 'RightNow Media', href: '/resources/rightnow-media', description: 'Free video Bible study library' },
       { label: 'Audiobooks on Hoopla', href: '/resources/audiobooks-on-hoopla', description: 'Free Christian audiobooks' },
+      { label: "Pastor's Corner", href: '/resources/pastors-corner', description: 'Reflections from Pastor Josh Lee' },
     ],
   },
   {

@@ -20,6 +20,8 @@ const EXCLUDED_SITEMAP_PATHS = new Set([
   '/thecrossing.website/womens-gathering/',
   '/thecrossing.website/resources/how-to-practice-lent',
   '/thecrossing.website/resources/how-to-practice-lent/',
+  '/thecrossing.website/resources/pastors-corner',
+  '/thecrossing.website/resources/pastors-corner/',
 ]);
 
 export default defineConfig({
