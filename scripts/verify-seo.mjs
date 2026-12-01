@@ -16,6 +16,7 @@ const NON_INDEXABLE_ROUTES = new Set([
   '/events/bigfoot/',
   '/womens-gathering/',
   '/resources/how-to-practice-lent/',
+  '/pastors-corner/',
 ]);
 
 const errors = [];

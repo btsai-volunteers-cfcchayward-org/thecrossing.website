@@ -1,13 +1,167 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { url } from '../lib/url';
 ---
 
-<BaseLayout title="Pastor's Corner" description="Pastor's Corner blog page for short devotional reflections from Pastor Josh Lee. First entry: &quot;True Repentance&quot; from the Nov 23-29 weekly update." indexable={false}>
-  <section data-halley-placeholder="true" data-halley-route="/pastors-corner" class="mx-auto max-w-3xl px-6 py-20 text-center">
-    <div class="rounded-2xl border border-dashed border-amber-400/80 bg-amber-50/70 px-8 py-12 text-stone-800">
-      <p class="text-xs font-semibold uppercase tracking-widest text-amber-800">Unfinished Page</p>
-      <h1 class="mt-2 text-2xl font-bold text-stone-900">Pastor's Corner</h1>
-      <p class="mt-3 text-sm text-stone-600" data-halley-placeholder-status="true">Halley is writing this page…</p>
-    </div>
+<BaseLayout
+  title="Pastor's Corner"
+  description="Pastor Josh Lee's reflections on True Repentance: turning back to Jesus, not just feeling bad about getting caught."
+  indexable={false}
+>
+  <PageHeader
+    title="Pastor's Corner"
+    eyebrow="Pastor Josh Lee"
+    subtitle="Short reflections from our pastor on faith, growth, and walking with Jesus day by day."
+    breadcrumbs={[{ label: "Pastor's Corner" }]}
+  />
+
+  <section class="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
+    <article class="space-y-6">
+      <header class="space-y-3 border-b border-stone-300 pb-8">
+        <p class="font-mono text-xs font-medium uppercase tracking-widest text-accent-hover">Week of November 23–29, 2026 • Rev. Joshua Lee</p>
+        <h2 class="font-display text-3xl font-extrabold text-stone-900">True Repentance</h2>
+      </header>
+
+      <div class="space-y-5 text-base leading-relaxed text-stone-700">
+        <p>Happy Thanksgiving, family at The Crossing!</p>
+
+        <p>
+          When my beloved daughter Violet was about 3 years old, Melissa caught her secretly opening and devouring Halloween candy without asking. The look on her face tells you everything you need to know: "I feel guilty and upset that I got caught red-handed. But as I continue to munch on whatever is in my mouth (quickly, before mommy takes it away), I got to enjoy a ton of delicious sweets, and I do not regret my life choices." Feeling bad for getting caught is <strong>NOT</strong> repentance!
+        </p>
+
+        <figure class="my-8 space-y-3">
+          <div class="overflow-hidden rounded-xl">
+            <img
+              src={url('/images/community/pastors-corner-candy.webp')}
+              alt="A young girl with long dark hair frowns at a table covered with unwrapped Halloween candy wrappers"
+              width="2244"
+              height="1901"
+              loading="lazy"
+              decoding="async"
+              class="h-auto w-full object-cover"
+            />
+          </div>
+          <figcaption class="text-sm text-stone-500">Violet, about 3 years old, caught red-handed. (One of my all-time favorite photos of her! ❤️)</figcaption>
+        </figure>
+
+        <p>
+          One of the most important spiritual practices drawing me close to Jesus, has been <strong>repentance.</strong> In the Bible, it simply means "to turn back" or "return," a change of direction. It starts with conviction from God that leads to a change of mind: Jesus is now the center of my life, not me; I want to do what pleases God, not my selfish desires. Then, in response to His grace and forgiveness, I "turn"... away from my sin, and turn my face back toward Jesus. Repentance is simply <em>turning from sin to God, by faith in Jesus</em> (not by my own willpower or works).
+        </p>
+
+        <p>
+          And it's not just repenting one time to be saved, then doing whatever I want for the rest of my life. The great reformer Martin Luther declared that all of a Christian's life is one of repentance. We continue to grow in God's grace and Christ-likeness for a lifetime, by practicing an ongoing lifestyle of turning back to Jesus in repentance.
+        </p>
+
+        <figure class="my-8 space-y-3">
+          <div class="overflow-hidden rounded-xl">
+            <img
+              src={url('/images/community/pastors-corner-true-repentance.webp')}
+              alt="Aerial view of a winding mountain road with the words True Repentance across the top"
+              width="2400"
+              height="1524"
+              loading="lazy"
+              decoding="async"
+              class="h-auto w-full object-cover"
+            />
+          </div>
+        </figure>
+
+        <p>There are many counterfeit forms of repentance:</p>
+
+        <ul class="space-y-4 border-l-2 border-accent pl-6">
+          <li>
+            <strong class="text-stone-900">Nominal confession:</strong> This is just admitting I did it, and then continuing to do it. If I have an affair and only state: "Yes, I cheated." After my admission, what will I do with it? Repentance leads to change, not just stating the need for it.
+          </li>
+          <li>
+            <strong class="text-stone-900">Worldly sorrow:</strong> This is just feeling bad, but without any change. There may even be tears. But there's no new heart, new life, new desire, new Lord over your life. It doesn't actually lead to repentance or salvation (2 Corinthians 7:10).
+          </li>
+          <li>
+            <strong class="text-stone-900">Religious repentance:</strong> This is repenting for everyone else's sin instead of dealing with your own. It is condescending self-righteousness and pride, like the Pharisees of Jesus' time, and some false teachers and televangelists today.
+          </li>
+          <li>
+            <strong class="text-stone-900">Pagan repentance:</strong> This is repenting so that God will bless me. If I tell God that I'm sorry, then He'll give me health, wealth, marriage, kids, [fill-in-the-blank]. It's trying to manipulate God to be good to me, when God is good, and doesn't need to be manipulated.
+          </li>
+          <li>
+            <strong class="text-stone-900">Making excuses:</strong> It starts with confession, but then shifts the blame or burden to others or circumstances, rationalizing or minimizing my sin: "I sinned because of my friends, my family, my genetics, my situation. I had a bad day. You made me do it." Repentance says: No, I'm a sinner; I accept responsibility for my sin, and I want to change; I need Jesus to help me change. I'm sorry; please forgive me.
+          </li>
+        </ul>
+
+        <figure class="my-8 space-y-3">
+          <div class="overflow-hidden rounded-xl">
+            <img
+              src={url('/images/community/pastors-corner-counterfeit.webp')}
+              alt="A $100 bill stamped with the word COUNTERFEIT across it"
+              width="554"
+              height="333"
+              loading="lazy"
+              decoding="async"
+              class="h-auto w-full object-cover"
+            />
+          </div>
+          <figcaption class="text-sm text-stone-500">Counterfeit repentance may look real, but it isn't.</figcaption>
+        </figure>
+
+        <p>
+          So, how do we get to genuine repentance? Romans 2:4 tells us: "Or do you presume on the riches of His kindness and forbearance and patience, not knowing that God's kindness is meant to lead you to repentance?" God tells us the truth about His holiness, revealing our sinfulness, and it stings. But He does so out of love. Then, instead of yelling at us or beating us (though He does let us experience conviction, correction, and natural consequences), He demonstrates long-suffering kindness and patience toward us, giving us the opportunity to turn to Him in repentance. Sadly, <em>many mistake God's patience for His permission.</em> But <em>it's this kindness -- His kindness -- that leads us to repentance.</em>
+        </p>
+
+        <p>
+          It starts with <em>conviction</em> about God's holiness and my sinfulness, from the Word of God, the Holy Spirit, my conscience, or a Christian friend. When Jesus helps me recognize I'm not aligned with Him, His commands and character, I'm convicted that my life needs to change. Then, it moves to <em>confession</em>: I talk about my sin and acknowledge it before God and trusted family-in-Christ (1 John 1:9; James 5:16), because He's faithful and just to forgive and cleanse us from all unrighteousness.
+        </p>
+
+        <p>
+          When conviction from God becomes repentance toward God, He not only changes my heart, He also changes my lifestyle. This may also include <em>restitution</em> to someone who has been hurt by my sin. It's not self-justifying penance or payback to earn forgiveness from God. Instead, in response to receiving grace and forgiveness from God, He empowers me to make amends to others in an ongoing lifestyle of change and repentance.
+        </p>
+
+        <p>
+          Years after I became a Christian, God brought to mind a past relationship in college that ended badly in sin. Convicted, I confessed it to Jesus in prayer with a trusted brother-in-Christ. As I experienced God's humbling truth, grace, and forgiveness, it led to repentance: God changing my heart, attitudes, and life to honor Jesus and honor this woman. But it also led to restitution: I felt compelled to write a letter to her, telling her that I now realize what I had done wrong, and how sorry I was. And since then, Jesus had come into my life, and helped me to recognize how wrong and selfish I was. I want you to know how sorry I am, and that God is changing me. Let me know if there's anything I can say or do to make things right or better for you.
+        </p>
+
+        <figure class="my-8 space-y-3">
+          <div class="overflow-hidden rounded-xl">
+            <img
+              src={url('/images/community/pastors-corner-letter.webp')}
+              alt="A man in a light blue shirt writing a letter with a blue pen"
+              width="1000"
+              height="581"
+              loading="lazy"
+              decoding="async"
+              class="h-auto w-full object-cover"
+            />
+          </div>
+        </figure>
+
+        <p>
+          It was tremendously humbling. But it was also tremendously worth it in experiencing Jesus, honoring Jesus, and in making amends with someone I had hurt. What about you?
+        </p>
+      </div>
+
+      <div class="mt-10 space-y-4 border-y border-stone-300 py-8">
+        <p class="font-mono text-xs font-medium uppercase tracking-widest text-accent-hover">This Week's Experiment</p>
+        <ol class="list-decimal space-y-4 pl-5 text-base leading-relaxed text-stone-700 marker:font-semibold marker:text-stone-900">
+          <li>
+            Reflect on Romans 2:4 each day this week: "Or do you presume on the riches of His kindness and forbearance and patience, not knowing that God's kindness is meant to lead you to repentance?" Meditate on God's kindness and patience toward you, especially if there is any unresolved sin between you. If so, let His conviction and kindness lead you to repentance.
+          </li>
+          <li>
+            God's process is often conviction to confession, and repentance to restitution. Are there any sins where you've made repentance with God, that you might also make restitution with a wounded person? If so, what amends is Jesus calling you to make?
+          </li>
+        </ol>
+      </div>
+
+      <div class="space-y-5 text-base leading-relaxed text-stone-700">
+        <p>
+          May you give humble thanks to Jesus in this season for His patience, kindness, forbearance, forgiveness, and grace. May it lead you to repentance in any unresolved areas of sin, and reconciliation with any hurt people.
+        </p>
+        <p class="pt-2">
+          Blessings,<br />
+          <span class="font-semibold text-stone-900">Wordy-but-thankful Josh</span>
+        </p>
+        <p class="text-sm text-stone-500">
+          Rev. Joshua Lee<br />
+          Pastor at The Crossing | CFCC Hayward
+        </p>
+      </div>
+    </article>
   </section>
 </BaseLayout>
