@@ -15,14 +15,6 @@ const archiveSeries = allSeries.filter((s) => s.data.order > 28);
 const worshipPlaylistId = '105oCMAQqcvqz5TLaKU69A';
 const worshipPlaylistOpen = `https://open.spotify.com/playlist/${worshipPlaylistId}`;
 const worshipPlaylistEmbed = `https://open.spotify.com/embed/playlist/${worshipPlaylistId}?utm_source=generator&theme=0`;
-const worshipSongs = [
-  'Angels We Have Heard On High',
-  'King of Kings',
-  'O Come All Ye Faithful',
-  'Gratitude',
-  'Firm Foundation',
-  'Build My Life',
-];
 ---
 
 <BaseLayout title="Sermons" description="Watch current and past sermon series from The Crossing at CFCC Hayward.">
@@ -92,17 +84,7 @@ const worshipSongs = [
       <div class="lg:col-span-5">
         <p class="font-mono text-xs font-medium uppercase tracking-[0.2em] text-accent-hover">Sunday, Dec 6 &bull; Worship</p>
         <h2 class="mt-1 font-display text-2xl font-extrabold text-stone-900 sm:text-3xl">Our Song Set This Sunday</h2>
-        <ol class="mt-6 divide-y divide-stone-300 border-y border-stone-300">
-          {worshipSongs.map((song, idx) => (
-            <li class="flex items-baseline gap-5 py-3.5">
-              <span class="w-7 shrink-0 font-mono text-xs font-medium tracking-wider text-accent-hover">
-                {String(idx + 1).padStart(2, '0')}
-              </span>
-              <span class="font-display text-base font-bold text-stone-900">{song}</span>
-            </li>
-          ))}
-        </ol>
-        <blockquote class="mt-8 border-l-2 border-accent pl-6">
+        <blockquote class="mt-6 border-l-2 border-accent pl-6">
           <p class="font-serif text-lg italic leading-relaxed text-stone-800">
             Praise the LORD, my soul; all my inmost being, praise His holy name. Praise the LORD, my soul, and forget not all His benefits &mdash; who forgives all your sins and heals all your diseases, who redeems your life from the pit and crowns you with love and compassion.
           </p>
