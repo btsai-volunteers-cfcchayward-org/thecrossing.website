@@ -126,6 +126,47 @@
   }
 }
 
+/* Christmas string lights: a soft strand of twinkling bulbs just below the header.
+   Purely decorative, never blocks clicks, and holds still for reduced motion. */
+.string-lights {
+  position: fixed;
+  top: 4.5rem;
+  left: 0;
+  right: 0;
+  height: 30px;
+  pointer-events: none;
+  z-index: 35;
+}
+
+.string-lights svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.sl-bulb {
+  position: absolute;
+  width: 9px;
+  height: 12px;
+  margin-left: -4.5px;
+  border-radius: 50% 50% 45% 45%;
+  background: var(--c);
+  box-shadow: 0 0 6px 2px color-mix(in srgb, var(--c) 55%, transparent);
+  animation: sl-twinkle 2.8s ease-in-out infinite;
+}
+
+@keyframes sl-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
 /* Show fewer flakes on small phones to keep things calm. */
 @media (max-width: 639px) {
   .snowfall span:nth-child(n + 19) {
@@ -136,5 +177,9 @@
 @media (prefers-reduced-motion: reduce) {
   .snowfall {
     display: none;
+  }
+
+  .sl-bulb {
+    animation: none;
   }
 }

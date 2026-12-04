@@ -1,0 +1,42 @@
+---
+// A gentle strand of twinkling string lights that hangs just below the header.
+// Positions are generated deterministically so every page renders the same strand.
+const count: number = 26;
+const sagDepth = 14; // how far the wire dips in the middle (px)
+const palette = ['#FFD27A', '#FFF3D6', '#E0463A', '#5FBF7A', '#FFD27A', '#FFF3D6'];
+
+// The wire is a gentle curve: endpoints at y=1, control point pulls the middle down.
+const controlY = 1 + sagDepth * 2;
+const wireY = (t: number) => (1 - t) * (1 - t) * 1 + 2 * (1 - t) * t * controlY + t * t * 1;
+
+const bulbs = Array.from({ length: count }, (_, i) => {
+  const t = count === 1 ? 0.5 : i / (count - 1);
+  return {
+    left: (t * 100).toFixed(2),
+    top: (wireY(t) + 1).toFixed(2),
+    color: palette[i % palette.length],
+    delay: ((i * 0.41) % 2.8).toFixed(2),
+  };
+});
+---
+
+<div class="string-lights" aria-hidden="true">
+  <svg viewBox="0 0 100 30" preserveAspectRatio="none" focusable="false">
+    <path
+      d={`M0,1 Q50,${controlY} 100,1`}
+      fill="none"
+      stroke="#2F4A3C"
+      stroke-width="1"
+      stroke-opacity="0.7"
+      vector-effect="non-scaling-stroke"
+    />
+  </svg>
+  {
+    bulbs.map((b) => (
+      <span
+        class="sl-bulb"
+        style={`left:${b.left}%;top:${b.top}px;--c:${b.color};animation-delay:${b.delay}s;`}
+      />
+    ))
+  }
+</div>
