@@ -8,9 +8,10 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-obsidian: #0B0D10;
-  --color-charcoal: #14171D;
-  --color-slate-dark: #1E222B;
+  /* Evergreen darks: the dark header, footer, and banners look like a pine tree at night. */
+  --color-obsidian: #0C2219;
+  --color-charcoal: #133226;
+  --color-slate-dark: #1A4031;
   --color-stone-50: #F8F7F4;
   --color-stone-100: #F0EEE9;
   --color-stone-200: #E2DFD7;
@@ -18,9 +19,9 @@
   --color-stone-900: #1C1917;
 
   /* Christmas-season palette: festive gold for highlights on dark,
-     deep Christmas red for links, hovers, and eyebrow labels on light. */
+     evergreen green for links, hovers, and eyebrow labels on light. */
   --color-accent: #E0AE4A;
-  --color-accent-hover: #A8161D;
+  --color-accent-hover: #1F6B3E;
   --color-brand-cross: #C94A29;
   --color-evergreen: #1F5B3A;
 }
