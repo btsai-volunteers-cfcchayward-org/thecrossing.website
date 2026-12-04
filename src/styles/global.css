@@ -8,22 +8,18 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Evergreen darks: the dark header, footer, and banners look like a pine tree at night. */
-  --color-obsidian: #0C2219;
-  --color-charcoal: #133226;
-  --color-slate-dark: #1A4031;
+  --color-obsidian: #0B0D10;
+  --color-charcoal: #14171D;
+  --color-slate-dark: #1E222B;
   --color-stone-50: #F8F7F4;
   --color-stone-100: #F0EEE9;
   --color-stone-200: #E2DFD7;
   --color-stone-700: #44403C;
   --color-stone-900: #1C1917;
 
-  /* Christmas-season palette: festive gold for highlights on dark,
-     evergreen green for links, hovers, and eyebrow labels on light. */
-  --color-accent: #E0AE4A;
-  --color-accent-hover: #1F6B3E;
+  --color-accent: #F59E0B;
+  --color-accent-hover: #D97706;
   --color-brand-cross: #C94A29;
-  --color-evergreen: #1F5B3A;
 }
 
 @layer base {
@@ -86,100 +82,5 @@
   .parallax-media {
     animation: none !important;
     transform: none !important;
-  }
-}
-
-/* Buttons that turn Christmas red on hover need white text to stay readable. */
-[class*="hover:bg-accent-hover"]:hover {
-  color: #fff;
-}
-
-/* Gentle falling snowflakes (pure CSS, no JavaScript, never blocks clicks). */
-.snowfall {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 30;
-}
-
-.snowfall span {
-  position: absolute;
-  top: -20px;
-  border-radius: 9999px;
-  background: radial-gradient(circle, #fff 0%, rgba(255, 255, 255, 0.85) 55%, rgba(255, 255, 255, 0) 100%);
-  animation-name: snow-fall;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  will-change: transform;
-}
-
-@keyframes snow-fall {
-  0% {
-    transform: translate3d(0, -20px, 0);
-  }
-  50% {
-    transform: translate3d(var(--sway), 50vh, 0);
-  }
-  100% {
-    transform: translate3d(0, 110vh, 0);
-  }
-}
-
-/* Christmas string lights: a soft strand of twinkling bulbs just below the header.
-   Purely decorative, never blocks clicks, and holds still for reduced motion. */
-.string-lights {
-  position: fixed;
-  top: 4.5rem;
-  left: 0;
-  right: 0;
-  height: 30px;
-  pointer-events: none;
-  z-index: 35;
-}
-
-.string-lights svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.sl-bulb {
-  position: absolute;
-  width: 9px;
-  height: 12px;
-  margin-left: -4.5px;
-  border-radius: 50% 50% 45% 45%;
-  background: var(--c);
-  box-shadow: 0 0 6px 2px color-mix(in srgb, var(--c) 55%, transparent);
-  animation: sl-twinkle 2.8s ease-in-out infinite;
-}
-
-@keyframes sl-twinkle {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.6;
-  }
-}
-
-/* Show fewer flakes on small phones to keep things calm. */
-@media (max-width: 639px) {
-  .snowfall span:nth-child(n + 19) {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .snowfall {
-    display: none;
-  }
-
-  .sl-bulb {
-    animation: none;
   }
 }
