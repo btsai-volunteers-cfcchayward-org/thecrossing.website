@@ -5,6 +5,8 @@ import { absoluteUrl, url } from '../lib/url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SearchModal from '../components/SearchModal.astro';
+import Snowfall from '../components/Snowfall.astro';
+import StringLights from '../components/StringLights.astro';
 
 export interface Props {
   title: string;
@@ -138,7 +140,7 @@ const jsonLd = {
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={imageAlt} />
 
-    <meta name="theme-color" content="#0B0D10" />
+    <meta name="theme-color" content="#0C2219" />
     <link rel="icon" type="image/x-icon" href={url('/favicon.ico')} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -157,6 +159,7 @@ const jsonLd = {
     </a>
 
     <Header />
+    <StringLights />
 
     <main id="main-content" class="flex-1 bg-stone-50" data-pagefind-body={indexable ? '' : undefined}>
       <slot />
@@ -164,5 +167,6 @@ const jsonLd = {
 
     <Footer />
     <SearchModal />
+    <Snowfall />
   </body>
 </html>
