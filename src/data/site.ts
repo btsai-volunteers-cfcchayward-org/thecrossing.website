@@ -25,8 +25,8 @@ export const SITE = {
   social: {
     youtube: 'https://www.youtube.com/@cfccofhayward',
     youtubeStreams: 'https://www.youtube.com/@cfccofhayward/streams',
-    facebook: 'https://www.facebook.com/TheCrossingCFCC',
-    instagram: 'https://www.instagram.com/thecrossingcfcc/',
+    facebook: 'https://www.facebook.com/thecrossinghayward',
+    instagram: 'https://www.instagram.com/thecrossinghayward/',
   },
   podcasts: [
     { name: 'Apple Podcasts', href: 'https://podcasts.apple.com/us/podcast/the-crossing-at-cfcc-hayward/id1483717891', primary: true },
