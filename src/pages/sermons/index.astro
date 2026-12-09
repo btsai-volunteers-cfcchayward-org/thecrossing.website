@@ -12,7 +12,15 @@ const currentSeries = allSeries.find((s) => s.data.featured) ?? allSeries[0];
 const pastSeries = allSeries.filter((s) => s.id !== currentSeries?.id && s.data.order <= 28);
 const archiveSeries = allSeries.filter((s) => s.data.order > 28);
 
-const worshipPlaylistId = '105oCMAQqcvqz5TLaKU69A';
+const worshipPlaylistId = '7vFWqx1mpuVwtqUFgR2U8y';
+const worshipSongs = [
+  { title: 'We Have a Saviour', key: 'D' },
+  { title: 'Christmas Day', key: 'D' },
+  { title: 'Holy Spirit', key: 'G' },
+  { title: 'Gratitude', key: 'G' },
+  { title: 'Only a Holy God', key: 'D' },
+  { title: 'Hosanna', key: 'D' },
+];
 const worshipPlaylistOpen = `https://open.spotify.com/playlist/${worshipPlaylistId}`;
 const worshipPlaylistEmbed = `https://open.spotify.com/embed/playlist/${worshipPlaylistId}?utm_source=generator&theme=0`;
 ---
@@ -82,11 +90,20 @@ const worshipPlaylistEmbed = `https://open.spotify.com/embed/playlist/${worshipP
     <!-- This Sunday's Songs -->
     <div id="sunday-songs" class="grid gap-10 border-y border-stone-300 py-12 lg:grid-cols-12 lg:gap-12">
       <div class="lg:col-span-4 lg:flex lg:flex-col lg:justify-center">
-        <p class="font-mono text-xs font-medium uppercase tracking-[0.2em] text-accent-hover">Sunday, Dec 6 &bull; Worship</p>
+        <p class="font-mono text-xs font-medium uppercase tracking-[0.2em] text-accent-hover">Sunday, Dec 13 &bull; Worship</p>
         <h2 class="mt-1 font-display text-2xl font-extrabold text-stone-900 sm:text-3xl">Our Song Set This Sunday</h2>
         <p class="mt-4 text-sm leading-relaxed text-stone-600">
           Listen ahead of time, or play it again during the week. Join us Sundays at 9:30 AM at 157 Smalley Ave, Hayward.
         </p>
+        <ol class="mt-6 divide-y divide-stone-300 border-y border-stone-300">
+          {worshipSongs.map((song, i) => (
+            <li class="flex items-baseline gap-4 py-2.5">
+              <span class="w-6 shrink-0 font-mono text-xs text-stone-500">{String(i + 1).padStart(2, '0')}</span>
+              <span class="flex-1 text-sm font-semibold text-stone-900">{song.title}</span>
+              <span class="font-mono text-xs text-stone-600">Key of {song.key}</span>
+            </li>
+          ))}
+        </ol>
       </div>
       <div class="lg:col-span-8">
         <EmbedFrame
