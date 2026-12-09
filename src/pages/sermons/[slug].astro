@@ -88,9 +88,15 @@ const seriesSchema = {
             />
           ) : (
             <article class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs">
-              <div class="relative flex aspect-video w-full items-center justify-center bg-stone-100">
-                <span class="font-mono text-xs font-semibold uppercase tracking-widest text-stone-600">Video coming soon</span>
-              </div>
+              <img
+                src={url('/images/sermons/video-coming-soon.webp')}
+                alt={`${ep.title}: video coming soon`}
+                width="977"
+                height="539"
+                loading="lazy"
+                decoding="async"
+                class="aspect-video w-full object-cover"
+              />
               <div class="p-4">
                 <h3 class="font-display text-base font-bold leading-snug text-stone-900 line-clamp-2">{ep.title}</h3>
                 {(ep.speaker || ep.date || ep.scripture) && (
