@@ -8,10 +8,10 @@
   "episodes": [
     {
       "title": "Kingdom Hope",
-      "upcoming": true,
       "date": "2026/12/13",
       "scripture": "Matthew 24:15-31",
-      "speaker": "Rev. Daniel Tai"
+      "speaker": "Rev. Daniel Tai",
+      "upcoming": true
     },
     {
       "title": "Sunday Worship, Dec 6 (message title coming soon)",
