@@ -16,7 +16,9 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { title, book, dateRange, description, coverImage, episodes } = entry.data;
 const videoEpisodes = episodes.filter((ep): ep is typeof ep & { youtubeId: string } => Boolean(ep.youtubeId));
-const archiveEpisodes = episodes.filter((ep) => !ep.youtubeId);
+// Grid = recorded videos plus upcoming (video-less, flagged) placeholders, in source order.
+const gridEpisodes = episodes.filter((ep) => ep.youtubeId || ep.upcoming);
+const archiveEpisodes = episodes.filter((ep) => !ep.youtubeId && !ep.upcoming);
 
 const siteOrigin = Astro.site ?? 'https://vrwarp.github.io';
 const seriesUrl = absoluteUrl(`/sermons/${entry.id}`, siteOrigin);
@@ -73,17 +75,33 @@ const seriesSchema = {
       </a>
     </div>
 
-    {videoEpisodes.length > 0 && (
+    {gridEpisodes.length > 0 && (
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {videoEpisodes.map((ep) => (
-          <YouTubeEmbed
-            youtubeId={ep.youtubeId}
-            title={ep.title}
-            speaker={ep.speaker}
-            date={ep.date}
-            scripture={ep.scripture}
-          />
-        ))}
+        {gridEpisodes.map((ep) =>
+          ep.youtubeId ? (
+            <YouTubeEmbed
+              youtubeId={ep.youtubeId}
+              title={ep.title}
+              speaker={ep.speaker}
+              date={ep.date}
+              scripture={ep.scripture}
+            />
+          ) : (
+            <article class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs">
+              <div class="relative flex aspect-video w-full items-center justify-center bg-stone-100">
+                <span class="font-mono text-xs font-semibold uppercase tracking-widest text-stone-600">Video coming soon</span>
+              </div>
+              <div class="p-4">
+                <h3 class="font-display text-base font-bold leading-snug text-stone-900 line-clamp-2">{ep.title}</h3>
+                {(ep.speaker || ep.date || ep.scripture) && (
+                  <p class="mt-1.5 text-xs text-stone-600">
+                    {[ep.speaker, ep.scripture, ep.date].filter(Boolean).join(' • ')}
+                  </p>
+                )}
+              </div>
+            </article>
+          ),
+        )}
       </div>
     )}
 

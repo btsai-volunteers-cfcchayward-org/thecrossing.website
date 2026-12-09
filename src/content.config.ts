@@ -20,6 +20,8 @@ const sermons = defineCollection({
         date: z.string().optional(),
         scripture: z.string().optional(),
         youtubeId: z.string().optional(),
+        /** Scheduled but not yet recorded: shown as a placeholder card in the video grid. */
+        upcoming: z.boolean().optional(),
       })
     ).default([]),
   }),
