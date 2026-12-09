@@ -5,6 +5,18 @@
   "coverImage": "/images/sermons/kingdom-come-matthew.webp",
   "featured": true,
   "order": 1,
+  "worship": {
+    "weekLabel": "Sunday, December 13, 2026",
+    "songs": [
+      { "title": "We Have a Saviour", "key": "D" },
+      { "title": "Christmas Day", "key": "D" },
+      { "title": "Holy Spirit", "key": "G" },
+      { "title": "Gratitude", "key": "G" },
+      { "title": "Only a Holy God", "key": "D" },
+      { "title": "Hosanna", "key": "D" }
+    ],
+    "spotifyUrl": "https://open.spotify.com/playlist/7vFWqx1mpuVwtqUFgR2U8y"
+  },
   "episodes": [
     {
       "title": "Kingdom Hope",

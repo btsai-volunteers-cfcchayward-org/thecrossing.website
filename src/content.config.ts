@@ -13,6 +13,14 @@ const sermons = defineCollection({
     featured: z.boolean().default(false),
     order: z.number().int(),
     legacyArchiveUrl: z.string().optional(),
+    /** Weekly worship set list shown on the series page. */
+    worship: z
+      .object({
+        weekLabel: z.string(),
+        songs: z.array(z.object({ title: z.string(), key: z.string().optional() })),
+        spotifyUrl: z.string().optional(),
+      })
+      .optional(),
     episodes: z.array(
       z.object({
         title: z.string(),
