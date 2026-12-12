@@ -134,8 +134,8 @@ Recurring church emails. Follow these exactly so the same mistakes are not repea
 
 ### "Sunday Worship Thread" email
 - **Sermon info goes on the latest series page**, `src/content/sermons/<series>.json`, as a new first entry in `episodes` (`title`, `date`, `scripture`, `speaker`).
-  - If the video is not posted yet, set `"upcoming": true` and omit `youtubeId`. The grid shows the placeholder card using `public/images/sermons/video-coming-soon.webp`.
-  - When the video is posted, add `youtubeId` and remove `"upcoming"`.
+  - Always add the `youtubeId` as soon as a YouTube link is given in the email (including `/live/` stream links; use the 11-character ID after `/live/` or `?v=`), and remove `"upcoming"` at the same time. Do not wait for the stream to air.
+  - Only if no link is given, set `"upcoming": true` and omit `youtubeId`. The grid shows the placeholder card using `public/images/sermons/video-coming-soon.webp`.
   - Do not add a summary or main-idea field; the schema has no slot for it.
 - **Worship song list and Spotify playlist go on `/sermons` only**, not on series pages. Edit the "Our Song Set This Sunday" block in `src/pages/sermons/index.astro`:
   - Change `worshipPlaylistId` to the new playlist ID.
