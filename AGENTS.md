@@ -125,3 +125,30 @@ npm run verify:seo  # Verifies robots.txt, sitemap coverage, canonicals, OG, H1,
 ### Git & PR Workflow
 - Always confirm with the user before running `git commit` or deploying.
 - Use a feature branch → commit → `gh pr create` → `gh pr checks <num> --watch` → `gh pr merge <num> --squash --delete-branch` once `CI/verify` passes.
+
+---
+
+## 7. Halley Editorial Workflows (standing instructions)
+
+Recurring church emails. Follow these exactly so the same mistakes are not repeated.
+
+### "Sunday Worship Thread" email
+- **Sermon info goes on the latest series page**, `src/content/sermons/<series>.json`, as a new first entry in `episodes` (`title`, `date`, `scripture`, `speaker`).
+  - Always add the `youtubeId` as soon as a YouTube link is given in the email (including `/live/` stream links; use the 11-character ID after `/live/` or `?v=`), and remove `"upcoming"` at the same time. Do not wait for the stream to air.
+  - Only if no link is given, set `"upcoming": true` and omit `youtubeId`. The grid shows the placeholder card using `public/images/sermons/video-coming-soon.webp`.
+  - Do not add a summary or main-idea field; the schema has no slot for it.
+- **Worship song list and Spotify playlist go on `/sermons` only**, not on series pages. Edit the "Our Song Set This Sunday" block in `src/pages/sermons/index.astro`:
+  - Change `worshipPlaylistId` to the new playlist ID.
+  - Change the eyebrow date (for example, "Sunday, Dec 13 • Worship").
+  - Do not add a text song list. It duplicates the Spotify embed, which lists the same songs.
+- Do not put worship sets on series pages (no `worship` field in the schema).
+
+### "Weekly Updates" email
+- Add upcoming events and delete past events. Verify the event pages and listings after each change.
+
+### Preview and cache
+- After editing content JSON or `src/content.config.ts`, call `restart_preview`. Edits may not appear until the content cache rebuilds.
+- Never delete the `.astro` cache folder or run the sync command via bash.
+
+### Checks
+- Call `run_checks` once per turn after finishing edits. Do not call it repeatedly. Checks run in the background and failures are reported back.
