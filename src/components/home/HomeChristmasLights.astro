@@ -1,0 +1,44 @@
+---
+// Decorative Christmas lights strung across the top of the hero (pure CSS).
+// aria-hidden and pointer-events-none. Twinkle is disabled under reduced motion.
+const colors = ['#EF4444', '#22C55E', '#FACC15', '#3B82F6', '#F97316'];
+const bulbs = Array.from({ length: 22 }, (_, i) => ({
+  left: (i + 0.5) * (100 / 22),
+  // Gentle sag: bulbs sit lowest at the middle of the strand.
+  top: 10 + Math.sin(((i + 0.5) / 22) * Math.PI) * -6 + 6,
+  color: colors[i % colors.length],
+  delay: -((i * 0.37) % 2.4),
+}));
+---
+
+<div class="halley-lights pointer-events-none absolute inset-x-0 top-0 z-0 h-24 overflow-hidden" aria-hidden="true">
+  <svg class="absolute inset-x-0 top-0 h-full w-full" viewBox="0 0 100 40" preserveAspectRatio="none">
+    <path d="M-2 4 Q 50 22 102 4" fill="none" stroke="#14532D" stroke-width="0.35" vector-effect="non-scaling-stroke" />
+  </svg>
+  {
+    bulbs.map((b) => (
+      <span
+        class="halley-bulb absolute block h-3 w-2.5 -translate-x-1/2 rounded-b-full"
+        style={`left:${b.left}%;top:${b.top}%;--c:${b.color};--delay:${b.delay}s;`}
+      />
+    ))
+  }
+</div>
+
+<style is:global>
+  .halley-bulb {
+    background: var(--c);
+    box-shadow: 0 0 8px 2px var(--c);
+    animation: halley-twinkle 2.4s ease-in-out infinite;
+    animation-delay: var(--delay);
+  }
+
+  @keyframes halley-twinkle {
+    0%, 100% { opacity: 1; filter: brightness(1.15); }
+    50% { opacity: 0.45; filter: brightness(0.8); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .halley-bulb { animation: none; }
+  }
+</style>

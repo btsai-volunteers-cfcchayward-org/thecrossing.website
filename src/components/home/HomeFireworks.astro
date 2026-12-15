@@ -1,0 +1,87 @@
+---
+// Decorative New Year's Eve fireworks (pure CSS, no JS).
+// Purely visual: aria-hidden, pointer-events none, hidden for reduced motion.
+const palette = ['#EF4444', '#22C55E', '#FACC15', '#FFFFFF'];
+const bursts = [
+  { x: 84, y: 14, size: 150, delay: -2.2, color: palette[0] },
+  { x: 14, y: 52, size: 110, delay: -0.4, color: palette[1] },
+  { x: 62, y: 80, size: 130, delay: -3.5, color: palette[2] },
+  { x: 92, y: 62, size: 96, delay: -5.1, color: palette[3] },
+];
+const rays = 14;
+---
+
+<div class="halley-fireworks pointer-events-none absolute inset-0 z-0 overflow-clip" aria-hidden="true">
+  {
+    bursts.map((b) => (
+      <div
+        class="halley-burst absolute"
+        style={`left:${b.x}%;top:${b.y}%;--size:${b.size}px;--delay:${b.delay}s;--c:${b.color};`}
+      >
+        {Array.from({ length: rays }).map((_, i) => (
+          <span
+            class="halley-ray"
+            style={`--a:${(360 / rays) * i}deg;--d:${i % 2 === 0 ? 1 : 0.7};`}
+          />
+        ))}
+      </div>
+    ))
+  }
+</div>
+
+<!-- Global (not scoped) so the keyframes keep their plain halley- names. -->
+<style is:global>
+  .halley-burst {
+    width: 0;
+    height: 0;
+    opacity: 1;
+    animation-name: halley-burst-cycle;
+    animation-duration: 6s;
+    animation-timing-function: ease-out;
+    animation-iteration-count: infinite;
+    animation-delay: var(--delay);
+  }
+
+  .halley-ray {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2px;
+    height: calc(var(--size) * 0.5 * var(--d));
+    margin-left: -1px;
+    border-radius: 9999px;
+    background: var(--c);
+    transform-origin: 50% 0;
+    transform: rotate(var(--a));
+    box-shadow: 0 0 6px var(--c);
+  }
+
+  /* One burst: expand out, fade, then rest until the next cycle. */
+  @keyframes halley-burst-cycle {
+    0% {
+      opacity: 0;
+      transform: scale(0.2);
+    }
+    8% {
+      opacity: 1;
+    }
+    30% {
+      opacity: 0.85;
+      transform: scale(1);
+    }
+    45% {
+      opacity: 0;
+      transform: scale(1.05);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.05);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .halley-fireworks {
+      display: none;
+    }
+  }
+</style>
