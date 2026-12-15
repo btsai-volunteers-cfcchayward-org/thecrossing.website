@@ -22,13 +22,6 @@
   --color-brand-cross: #C94A29;
 }
 
-/* Festive homepage palette. Applied only on "/" via <body class="holiday-home">
-   (set in BaseLayout), so the rest of the site keeps the amber accent. */
-.holiday-home {
-  --color-accent: #EF4444;
-  --color-accent-hover: #DC2626;
-}
-
 @layer base {
   html {
     overflow-x: clip;
