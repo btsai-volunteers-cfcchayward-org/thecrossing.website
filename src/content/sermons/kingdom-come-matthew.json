@@ -7,6 +7,13 @@
   "order": 1,
   "episodes": [
     {
+      "title": "Kingdom Preparedness",
+      "date": "2027/01/03",
+      "scripture": "Matthew 24:32-51",
+      "speaker": "Rev. Daniel Tai",
+      "upcoming": true
+    },
+    {
       "title": "A Fresh Start",
       "date": "2026/12/27",
       "scripture": "Luke 4:16-21",
